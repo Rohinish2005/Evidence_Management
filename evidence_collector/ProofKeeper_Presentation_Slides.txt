@@ -1,0 +1,165 @@
+================================================================================
+           POWERPOINT / GOOGLE SLIDES PRESENTATION OUTLINE & SPEAKING CUES
+                 PROJECT NAME: PROOFKEEPER FORENSIC SUITE v4.5.2
+================================================================================
+
+This document contains a slide-by-slide layout. Each slide is divided into:
+- Slide Content: What you should write on the PowerPoint slide.
+- Speaking Cues (Hindi/English): What you should say/explain to the ACP.
+
+================================================================================
+SLIDE 1: TITLE SLIDE
+--------------------------------------------------------------------------------
+[Slide Content]
+- Title: ProofKeeper Forensic Suite (v4.5.2)
+- Subtitle: Digital Evidence Organizer & Forensic Report Generator
+- Developed By: Divyansh Dhiman
+- College: Jaipur National University
+
+[Speaking Cues]
+"Good morning, Sir. Today, I am presenting my internship project, 'ProofKeeper.' 
+It is a secure, offline software designed to help police officers log, organize, 
+and secure digital evidence from cases."
+
+================================================================================
+SLIDE 2: THE PROBLEM (In Everyday Terms)
+--------------------------------------------------------------------------------
+[Slide Content]
+* Manual Paper Logs: Risk of physical damage, loss, or mismatch.
+* Typo Errors: Copying 15-digit IMEI, MAC, or serial numbers manually leads to mistakes.
+* Court Rejection: If evidence integrity (originality) cannot be proven, courts 
+  will reject it.
+* Hard to Parse Chats: Raw WhatsApp text files (.txt) are difficult for 
+  investigators to read.
+
+[Speaking Cues]
+"Sir, case file records aur physical devices (jaise mobile phone) ke entry cards 
+haath se likhne me bohot details miss ho sakti hain aur details galat ho sakti hain. 
+Aur court me agar hum proof nahi kar paye ki electronic evidence original hai, 
+toh case reject ho sakta hai. Hamara software isi problem ko solve karta hai."
+
+================================================================================
+SLIDE 3: THE SOLUTION - PROOFKEEPER
+--------------------------------------------------------------------------------
+[Slide Content]
+- 100% Offline Application: Completely secure from hackers and internet leaks.
+- Role-based Login: Restricts access to authorized officers only.
+- Case Isolation: Organizes files separately for every case number.
+- Automatic Hash Signature: Generates SHA-256 fingerprint for all files.
+- Automated Legal Documents: Creates PDFs for Panchnama & Section 65B.
+
+[Speaking Cues]
+"Solution hai: ProofKeeper. Yeh ek fully offline software hai jise police station 
+ke andar bina internet ke chalaya ja sakta hai, taaki data safe rahe. Har case ka 
+evidence alag-alag case ID se organize hota hai, aur system automatically har file 
+ke liye fingerprint generates karta hai."
+
+================================================================================
+SLIDE 4: DEVICE REGISTRY & QR CODE TAGGING
+--------------------------------------------------------------------------------
+[Slide Content]
+* Digital Seizure Form: Logs Make, Model, IMEI 1 & 2, Serial No, Seal Number.
+* Witness Details: Logs name and contact of up to two witnesses.
+* Automatic Tracking QR: Generates a unique QR code for the seized device.
+* Chain of Custody Initialized: Automatically logs the device as "SEIZED".
+
+[Speaking Cues]
+"Jab koi device (jaise phone) zabt kiya jata hai, toh hum interface me details type 
+karte hain (jaise IMEI aur Seal Number). Save karte hi system device ke liye ek 
+QR Code generate kar deta hai. QR code ko scan karke phone ki saari history 
+mobile par hi dekhi ja sakti hai."
+
+================================================================================
+SLIDE 5: CRYPTOGRAPHIC EVIDENCE INTEGRITY (SHA-256)
+--------------------------------------------------------------------------------
+[Slide Content]
+- Automatic Hashing: Every ingested file gets a unique 64-character SHA-256 fingerprint.
+- Duplicate Protection: System blocks double-uploads of the same file.
+- Tamper Proof: If a file's content changes, its hash value changes completely.
+- Mathematical Proof: Establishes evidence integrity for court proceedings.
+
+[Speaking Cues]
+"Sir, SHA-256 ek cryptographic fingerprint system hai. Jab hum software me koi photo 
+ya text file drag and drop karte hain, toh software usko ek unique code assign karta hai. 
+Agar us file me koi ek akshar bhi badalta hai, toh code change ho jayega. 
+Yeh court me yeh dikhane ke liye sabse mazboot saboot hai ki data original hai."
+
+================================================================================
+SLIDE 6: EMBEDDED ANALYSIS TOOLS
+--------------------------------------------------------------------------------
+[Slide Content]
+* GPS & Metadata Locator: Extracts capture date, camera model, and exact GPS 
+  coordinates from photo evidence.
+* WhatsApp Chat Reader: Automatically parses raw WhatsApp export logs (.txt) 
+  and loads them as structured messages.
+* Text Threat Scanner: Automatically scans text files for warning words (e.g., 
+  'hack', 'virus', 'breach').
+
+[Speaking Cues]
+"Isme teen analysis tools built-in hain:
+1. Photo GPS Finder: Yeh photo ke background details se latitude aur longitude GPS 
+   niralta hai ki photo kahan khinchi gayi thi.
+2. WhatsApp Chat Reader: Raw chat exports ko messaging window ki tarah dikhata hai.
+3. Keyword Scanner: Kisi bhi file me threat keywords ko automatically search karke 
+   use alert panel me daal deta hai."
+
+================================================================================
+SLIDE 7: WIRELESS OFFLINE FILE SHARING
+--------------------------------------------------------------------------------
+[Slide Content]
+- P2P (Peer-to-Peer) Web Server: Runs a temporary offline server on local Wi-Fi.
+- Dynamic Blue QR Code: Scanned to connect mobile devices.
+- No Data Cables / USB Needed: Downloads evidence securely onto mobile phones.
+- Completely Wireless & Fast.
+
+[Speaking Cues]
+"Sir, agar officer ko evidence file apne phone me chahiye, toh use data cable lagane 
+ki zarurat nahi hai. Software ek localized server banata hai aur screen par QR Code 
+dikhata hai. Officer use scan karke offline hi file download kar sakta hai."
+
+================================================================================
+SLIDE 8: LEGAL COMPLIANCE & AUTO-DOCS
+--------------------------------------------------------------------------------
+[Slide Content]
+* Automated Section 65B Certificate: Pulls officer credentials, date/time, and 
+  attaches evidence details with SHA-256 hashes.
+* Automated Seizure Panchnama: Compiles witnesses, seal details, device IMEIs, 
+  and physical condition into print-ready layout.
+* Immutable System Audit Logs: Tracks who accessed the system, who registered a 
+  case, or exported reports.
+
+[Speaking Cues]
+"Court me electronic evidence ke sath Section 65B Certificate aur Seizure Panchnama 
+dena zaroori hota hai. Pehle isme ghanto lagte the, ab software ek click me poori 
+details ke sath legal certificate aur report PDF format me print karne ke liye ready 
+kar deta hai."
+
+================================================================================
+SLIDE 9: DATABASE SCHEMA (RELATIONAL LAYOUT)
+--------------------------------------------------------------------------------
+[Slide Content]
+* Powered by SQLite database ('proofkeeper.db'):
+  1. Users: Officer IDs, Rank, and Password Hashes.
+  2. Cases: Case descriptions and Complainant details.
+  3. Seized Items: Physical/digital device specifications and Seal values.
+  4. Chain of Custody: Track of who handled the device (SEIZED -> ANALYZED -> FSL).
+  5. Activity Logs: Audit history of officer interactions.
+
+[Speaking Cues]
+"Hamare database structure me 5 tables hain jo relational SQLite database me store 
+hoti hain. Yeh database fully offline aur encrypt reh sakta hai."
+
+================================================================================
+SLIDE 10: CONCLUSION & CURRENT STATUS
+--------------------------------------------------------------------------------
+[Slide Content]
+- Project Status: Fully Operational & Tested.
+- Current Accomplishments: Implemented login, DB storage, hashing, parsing, 
+  QR code sharing, and legal document export.
+- Future Scope: Hard-drive imaging, recovery of deleted files, and Hindi language support.
+
+[Speaking Cues]
+"Project fully complete aur functional hai. System cases ko organize aur protect 
+karta hai aur paperwork ka time bacha kar law enforcement ke standard ko uncha 
+karta hai. Thank you, Sir."
+================================================================================

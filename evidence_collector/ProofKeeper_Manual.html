@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProofKeeper Forensic Station v4.5.2 - Master Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07090D;
+            --bg-card: #0F131A;
+            --sidebar-bg: #05070A;
+            --accent: #00D1FF;
+            --accent-glow: rgba(0, 209, 255, 0.2);
+            --text-main: #E1E1E1;
+            --text-dim: #5C6B7A;
+            --success: #00FF94;
+            --danger: #FF2E2E;
+            --warning: #FFB800;
+            --border: #1A2029;
+            --sidebar-width: 280px;
+            --glass: rgba(15, 19, 26, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-dim);
+        }
+
+        /* --- Layout --- */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        aside {
+            width: var(--sidebar-width);
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 4rem;
+            max-width: 1400px;
+            width: 100%;
+        }
+
+        /* --- Components --- */
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 3rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .version-badge {
+            font-size: 0.7rem;
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: block;
+            color: var(--text-dim);
+            text-decoration: none;
+            padding: 0.7rem 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent);
+            background: rgba(0, 209, 255, 0.05);
+            padding-left: 1.5rem;
+        }
+
+        .nav-link.active {
+            color: var(--accent);
+            font-weight: 700;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* --- Sections --- */
+        section {
+            margin-bottom: 8rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-section {
+            padding-top: 2rem;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FFF 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        .hero-sub {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            max-width: 900px;
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #fff;
+        }
+
+        h2::before {
+            content: '';
+            width: 40px;
+            height: 4px;
+            background: var(--accent);
+            display: block;
+            border-radius: 2px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, var(--accent-glow), transparent 70%);
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 209, 255, 0.1);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 1rem;
+        }
+
+        /* --- Documentation Specific --- */
+        .doc-block {
+            background: #0B0E14;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .doc-block h4 {
+            color: var(--success);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: #1a1e26;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            color: var(--accent);
+        }
+
+        pre {
+            font-family: 'JetBrains Mono', monospace;
+            background: #000;
+            padding: 1.5rem;
+            border-radius: 12px;
+            color: var(--success);
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border: 1px solid #111;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        th, td {
+            padding: 1.2rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--sidebar-bg);
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        td {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(0, 209, 255, 0.02);
+        }
+
+        /* --- Footer --- */
+        footer {
+            margin-top: 10rem;
+            padding: 4rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-dim);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 255, 148, 0.1);
+            color: var(--success);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            aside {
+                display: none;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <aside>
+            <div class="logo-container">
+                <div class="logo">🛡️ ProofKeeper</div>
+                <div class="version-badge">v4.5.2 ENTERPRISE</div>
+            </div>
+            <nav>
+                <ul>
+                    <li class="nav-item"><a href="#intro" class="nav-link active">Introduction</a></li>
+                    <li class="nav-item"><a href="#auth" class="nav-link">Authentication & Access</a></li>
+                    <li class="nav-item"><a href="#dashboard" class="nav-link">Dashboard Intelligence</a></li>
+                    <li class="nav-item"><a href="#seizure" class="nav-link">Seizure Register</a></li>
+                    <li class="nav-item"><a href="#ingestion" class="nav-link">Evidence Ingestion</a></li>
+                    <li class="nav-item"><a href="#vault" class="nav-link">The Proof Vault</a></li>
+                    <li class="nav-item"><a href="#threat" class="nav-link">Threat Scanning</a></li>
+                    <li class="nav-item"><a href="#mobile" class="nav-link">Mobile Transfer Node</a></li>
+                    <li class="nav-item"><a href="#reports" class="nav-link">Forensic Exports</a></li>
+                    <li class="nav-item"><a href="#tech" class="nav-link">System Architecture</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main>
+            <!-- Introduction -->
+            <section id="intro" class="hero-section">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    STATION OPERATIONAL
+                </div>
+                <h1>Advanced Digital Forensic Suite</h1>
+                <p class="hero-sub">
+                    ProofKeeper is a high-fidelity forensic ecosystem designed for law enforcement agencies to maintain
+                    chain of custody, verify digital integrity, and automate legal compliance in cyber investigations.
+                </p>
+                <div class="feature-grid">
+                    <div class="card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Instant Hashing</h3>
+                        <p>Automatic SHA-256 generation during file ingestion for cryptographic verification.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📜</div>
+                        <h3>Legal Automation</h3>
+                        <p>One-click generation of Section 65B Certificates, Seizure Memos, and Forensic Reports.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📱</div>
+                        <h3>Remote Verification</h3>
+                        <p>Secure peer-to-peer transfer node with automated mobile landing pages.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Authentication -->
+            <section id="auth">
+                <h2>Authentication & Case Management</h2>
+                <div class="doc-block">
+                    <h4>👮 Investigator Enrollment</h4>
+                    <p>Access is restricted to authorized personnel. Registration requires 9 mandatory fields including
+                        <code>Badge Number</code>, <code>Official Rank</code>, and <code>Departmental Email</code>.</p>
+                    <pre>// Rank hierarchy used for access control
+ADMIN_RANKS = ["Sr. PI", "SHO", "DSP", "ACP", "Admin"]
+USER_RANKS = ["PI", "PSI", "SI", "Head Constable", "CT"]</pre>
+                </div>
+                <div class="doc-block">
+                    <h4>📂 Case Initialization</h4>
+                    <p>Investigations are isolated by Case IDs (e.g., <code>PK-2024-001</code>). Each case maintains its
+                        own evidence pool, seizure register, and audit trail.</p>
+                </div>
+            </section>
+
+            <!-- Dashboard -->
+            <section id="dashboard">
+                <h2>Intelligence Dashboard</h2>
+                <p class="hero-sub">The central command center providing real-time analytics of the investigation.</p>
+                <div class="feature-grid">
+                    <div class="card">
+                        <h3>Asset Metrics</h3>
+                        <p>Tracks Total Assets, Seized Items, Media files, and Security Alerts at a glance.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Category Distribution</h3>
+                        <p>Visual progress indicators for Evidence types: Images, Videos, Chats, and Documents.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Engine Status</h3>
+                        <p>Monitor status of SHA-256 Hashing, Metadata Scanners, and Keyword engines.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seizure Register -->
+            <section id="seizure">
+                <h2>Seizure & Chain of Custody</h2>
+                <div class="doc-block">
+                    <h4>📦 Physical & Digital Seizure</h4>
+                    <p>Detailed documentation for seized devices. Captures IMEI 1 & IMEI 2, Serial Numbers, MAC Addresses, and
+                        physical conditions of hardware.</p>
+                    <ul>
+                        <li><strong>Physical Evidence:</strong> Storage media, documents, hardware.</li>
+                        <li><strong>Digital Evidence:</strong> Mobile phones, laptops, IoT devices.</li>
+                        <li><strong>Virtual Evidence:</strong> Cloud data, social media exports.</li>
+                    </ul>
+                </div>
+                <div class="doc-block">
+                    <h4>🔗 Custody Tracking</h4>
+                    <p>Every movement of evidence is logged. From <code>SEIZED</code> to <code>TRANSFERRED</code> to
+                        <code>FSL_SENT</code>, the system maintains a timestamped audit trail of handlers.</p>
+                </div>
+            </section>
+
+            <!-- Ingestion -->
+            <section id="ingestion">
+                <h2>Evidence Ingestion</h2>
+                <p class="hero-sub">Securely bringing external data into the forensic environment.</p>
+                <div class="doc-block">
+                    <h4>📥 The Ingestion Protocol</h4>
+                    <p>Supports Drag & Drop of individual files or entire directory trees. During ingestion, the
+                        following happens automatically:</p>
+                    <ol>
+                        <li><strong>Deduplication:</strong> Checks SHA-256 hash against vault to prevent redundancy.
+                        </li>
+                        <li><strong>Hashing:</strong> Generates a full 64-character SHA-256 signature.</li>
+                        <li><strong>QR Creation:</strong> Generates a unique tracking QR code for the asset.</li>
+                        <li><strong>Metadata Extraction:</strong> Pulls EXIF, Dimensions, GPS, and timestamps.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Vault -->
+            <section id="vault">
+                <h2>The Proof Vault</h2>
+                <div class="doc-block">
+                    <h4>🗄️ Organized Storage</h4>
+                    <p>Evidence is categorized into dedicated sub-vaults for analysis.</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Supported Extensions</th>
+                                    <th>Forensic Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Images</td>
+                                    <td>JPG, PNG, BMP, GIF</td>
+                                    <td>EXIF Scan, GPS extraction</td>
+                                </tr>
+                                <tr>
+                                    <td>Videos</td>
+                                    <td>MP4, AVI, MKV, MOV</td>
+                                    <td>Format verification</td>
+                                </tr>
+                                <tr>
+                                    <td>Chats</td>
+                                    <td>TXT (WhatsApp Export)</td>
+                                    <td>Regex parsing, sender tracking</td>
+                                </tr>
+                                <tr>
+                                    <td>Suspicious</td>
+                                    <td>EXE, BAT, JS, SH</td>
+                                    <td>Sandbox isolation alert</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="doc-block">
+                    <h4>💬 WhatsApp Parser</h4>
+                    <p>Advanced Regex engine to transform raw exports into readable chat streams with sender identity
+                        and timestamps.</p>
+                </div>
+            </section>
+
+            <!-- Threat Scanning -->
+            <section id="threat">
+                <h2>Threat Scanning & Keyword Engine</h2>
+                <div class="doc-block">
+                    <h4>🚨 Malicious Indicator Detection</h4>
+                    <p>The system scans every text-based asset for malicious keywords and dangerous file signatures.</p>
+                    <pre>Keywords: ['error', 'failed', 'unauthorized', 'attack', 'breach', 'hack', 'malware', 'virus']</pre>
+                    <p>Flagged assets are automatically moved to the <code>Suspicious</code> vault for investigator
+                        review.</p>
+                </div>
+            </section>
+
+            <!-- Mobile Transfer -->
+            <section id="mobile">
+                <h2>Secure Mobile Transfer Node</h2>
+                <div class="doc-block">
+                    <h4>📲 Peer-to-Peer Verification</h4>
+                    <p>Investigators can transfer evidence to mobile devices securely without USB cables. The system
+                        hosts a localized <code>HTTP.Server</code> that generates dynamic download links embedded in
+                        blue QR codes.</p>
+                    <ul>
+                        <li>Automated IP detection.</li>
+                        <li>User-Agent logging (Know which phone downloaded what).</li>
+                        <li>Integrity check before download.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Reports -->
+            <section id="reports">
+                <h2>Forensic Reports & Legal Export</h2>
+                <div class="feature-grid">
+                    <div class="card">
+                        <h3>📜 Section 65B Cert</h3>
+                        <p>Mandatory for Indian court admissibility. Includes investigator details, hash logs, and
+                            station authentication.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📋 Seizure Panchnama</h3>
+                        <p>Official memo including witness details, seal numbers, and detailed item descriptions.</p>
+                    </div>
+                    <div class="card">
+                        <h3>📊 Full Case Report</h3>
+                        <p>Comprehensive PDF including summary statistics, evidence tables, and activity audit logs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Architecture -->
+            <section id="tech">
+                <h2>System Architecture & Tech Stack</h2>
+                <div class="doc-block">
+                    <h4>🛠️ Core Technologies</h4>
+                    <ul>
+                        <li><strong>Interface:</strong> CustomTkinter (Python)</li>
+                        <li><strong>Database:</strong> SQLite3 with Relational Mapping</li>
+                        <li><strong>Security:</strong> SHA-256 Cryptography</li>
+                        <li><strong>PDF Engine:</strong> ReportLab Platypus</li>
+                        <li><strong>Imaging:</strong> PIL (Pillow) with EXIF/GPS tags</li>
+                    </ul>
+                </div>
+                <div class="doc-block">
+                    <h4>🗄️ Database Schema</h4>
+                    <pre>-- Core Tables
+1. users (Badge, Rank, Station)
+2. cases (ID, Type, Jurisdiction)
+3. seized_items (IMEI 1/2, MAC, Status)
+4. chain_of_custody (Handler, Purpose)
+5. activity_logs (System Audit Trail)</pre>
+                </div>
+            </section>
+
+            <footer>
+                <p>&copy; 2026 ProofKeeper Forensic Suite. Developed by Divyansh Dhiman.</p>
+                <p style="font-size: 0.8rem; margin-top: 10px;">PROPRIETARY AND CONFIDENTIAL | FOR LAW ENFORCEMENT USE
+                    ONLY</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Navigation highlight logic
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

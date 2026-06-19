@@ -1,0 +1,2 @@
+System logs show a major malware breach and unauthorized attack on the server.
+The virus was found in the root directory.

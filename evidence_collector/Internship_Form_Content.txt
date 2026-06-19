@@ -1,0 +1,34 @@
+================================================================================
+          EASY TO EXPLAIN CONTENT FOR YOUR "PROJECT SUBMISSION PERFORMA"
+================================================================================
+
+--------------------------------------------------------------------------------
+FIELD 1: PROJECT ASSIGNED (Write this in the "PROJECT ASSIGNED" box)
+--------------------------------------------------------------------------------
+"ProofKeeper - Digital Evidence Organizer and Forensic Report Generator Tool"
+
+--------------------------------------------------------------------------------
+FIELD 2: BRIEF NOTE ON RESEARCH DONE/TOOL PREPARED
+(Write this in the large "BRIEF NOTE ON RESEARCH..." box using simple handwriting.)
+--------------------------------------------------------------------------------
+Created a desktop software using Python and SQLite database to help police 
+officers organize and secure digital evidence. The tool has the following features:
+
+1. Secure Login & Cases: Officers can log in with their Badge Number and create
+   separate folders/cases to keep evidence organized.
+2. Device Registry: A form to log seized devices (like mobile phones) with their 
+   brand, model, IMEI numbers, and physical seal details.
+3. Evidence Hash (SHA-256): Automatically creates a unique digital code for every 
+   imported file. If someone changes even one word in the file, this code changes, 
+   proving evidence tampering in court.
+4. Photo Location Finder: Extracts hidden information from photos, such as the 
+   GPS location (where the photo was clicked) and the date/time.
+5. WhatsApp Chat Reader: Automatically reads raw WhatsApp export files (.txt) 
+   and displays them as a neat chat conversation with sender names.
+6. Threat Scanner: Automatically scans text files to detect suspicious words 
+   like "hack", "breach", or "malware".
+7. Wireless Mobile Sharing: Generates a QR code so officers can download the 
+   evidence files directly onto a mobile phone without using internet or USB cables.
+8. Legal PDF Reports: Automatically generates printable PDFs for Seizure 
+   Panchnamas and Section 65B Certificates.
+================================================================================
